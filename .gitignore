@@ -1,0 +1,7 @@
+dados/
+.aws/
+credentials
+*.pem
+.env
+.venv/
+.ipynb_checkpoints/
