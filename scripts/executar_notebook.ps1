@@ -35,7 +35,7 @@ $codigo = $LASTEXITCODE
 $ativas = aws glue list-sessions --query "Sessions[?Status=='READY' || Status=='PROVISIONING'].Id" --output text
 if ($ativas) { Write-Warning "Sessao ainda ativa: $ativas" } else { Write-Host "Nenhuma sessao Glue ativa" }
 
-# 5. Confere os graficos gravados no notebook (cada um aparece como dado e como metadado)
-$imagens = (Select-String -Path $arquivo -Pattern '"image/png": "' -AllMatches).Matches.Count
-Write-Host "Graficos salvos no notebook: $imagens"
+# 5. Confere os resultados: o kernel do Glue pode registrar um erro e seguir para a proxima celula
+& $py (Join-Path $PSScriptRoot "conferir_notebook.py") $arquivo
+if ($LASTEXITCODE -ne 0) { $codigo = 1 }
 exit $codigo
