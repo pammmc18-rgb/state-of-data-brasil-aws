@@ -5,8 +5,8 @@ param([Parameter(Mandatory = $true)][string]$Script)
 $conta = aws sts get-caller-identity --query Account --output text
 if (-not $conta) { Write-Error "Credenciais invalidas ou expiradas"; exit 1 }
 
-$bucket  = "tech-challenge-f3-$conta"
-$job     = "tech-challenge-$Script"
+$bucket  = "state-of-data-brasil-$conta"
+$job     = "state-of-data-$Script"
 $arquivo = Join-Path $PSScriptRoot "$Script.py"
 $destino = "s3://$bucket/scripts/$Script.py"
 
@@ -39,4 +39,4 @@ if ($status -ne "SUCCEEDED") {
 }
 # Lista as tabelas da camada gerada (silver ou gold)
 $camada = $Script.Split("_")[-1]
-aws glue get-tables --database-name "tech_challenge_$camada" --query "TableList[].Name" --output table
+aws glue get-tables --database-name "state_of_data_$camada" --query "TableList[].Name" --output table

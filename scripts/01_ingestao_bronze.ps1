@@ -4,7 +4,7 @@
 $conta = aws sts get-caller-identity --query Account --output text
 if (-not $conta) { Write-Error "Credenciais invalidas ou expiradas"; exit 1 }
 
-$bucket = "tech-challenge-f3-$conta"
+$bucket = "state-of-data-brasil-$conta"
 $dados  = Join-Path $PSScriptRoot "..\dados"
 
 # Cria o bucket
@@ -16,4 +16,4 @@ foreach ($ano in 2023, 2024, 2025) {
 }
 
 # Confere o resultado
-aws s3 ls "s3://$bucket/bronze/" --recursive --human-readablepowershell -ExecutionPolicy Bypass -File scripts\01_ingestao_bronze.ps1
+aws s3 ls "s3://$bucket/bronze/" --recursive --human-readable

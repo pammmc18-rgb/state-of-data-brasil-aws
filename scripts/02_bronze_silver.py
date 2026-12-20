@@ -261,7 +261,7 @@ def main():
     prof.cache()
     validar(prof)
 
-    banco = "tech_challenge_silver"
+    banco = "state_of_data_silver"
     spark.sql(f"CREATE DATABASE IF NOT EXISTS {banco} LOCATION 's3://{bucket}/silver/'")
     for nome, df in {"profissionais": prof, "respostas_multiplas": resp}.items():
         (df.coalesce(1).write.mode("overwrite").format("parquet").partitionBy("ano_pesquisa")

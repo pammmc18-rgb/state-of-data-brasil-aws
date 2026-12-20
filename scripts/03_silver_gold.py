@@ -221,7 +221,7 @@ def main():
     bucket = getResolvedOptions(sys.argv, ["BUCKET"])["BUCKET"]
     spark = SparkSession.builder.appName("silver_gold").enableHiveSupport().getOrCreate()
 
-    silver, gold = "tech_challenge_silver", "tech_challenge_gold"
+    silver, gold = "state_of_data_silver", "state_of_data_gold"
     spark.sql(f"CREATE DATABASE IF NOT EXISTS {gold} LOCATION 's3://{bucket}/gold/'")
 
     tabelas = construir_gold(spark.table(f"{silver}.profissionais"), spark.table(f"{silver}.respostas_multiplas"))
