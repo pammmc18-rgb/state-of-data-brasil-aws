@@ -6,7 +6,9 @@ catalogando 2 tabelas no Glue Data Catalog:
 
   profissionais       1 linha por respondente (perfil, cargo, salario, modelo de trabalho...)
   respostas_multiplas 1 linha por respondente x opcao das perguntas de multipla escolha
-                      (linguagens, bancos, cloud, BI, IA). selecionado = 1 ou 0.
+                      (linguagens, bancos, cloud, BI, IA, criterios para escolher emprego,
+                      motivos de insatisfacao, desafios dos gestores e carreira prejudicada).
+                      selecionado = 1 ou 0.
                       Quem nao recebeu a pergunta nao aparece, entao
                       AVG(selecionado) e a taxa de adocao entre quem respondeu.
 """
@@ -32,7 +34,11 @@ COLUNAS = {
     "entrevistas_6m": "2.m", "planos_mudar_emprego": "2.n", "layoff": "2.q",
     "modelo_trabalho_atual": "2.r", "modelo_trabalho_ideal": "2.s",
     "atitude_retorno_presencial": "2.t", "prioridade_ia_empresa": "3.e",
-    "funcao_atuacao": "4.a", "atuacao": "4.a.1",
+    "tamanho_time_dados": "3.a", "funcao_atuacao": "4.a", "atuacao": "4.a.1",
+    # Quem busca entrar na area (bloco 5) e maturidade de dados (bloco 6, engenharia)
+    "objetivo_area_dados": "5.a", "oportunidade_buscada": "5.b",
+    "tempo_busca_emprego": "5.c", "experiencia_processos_seletivos": "5.d",
+    "possui_data_lake": "6.c", "possui_data_warehouse": "6.e",
 }
 COLUNAS_EXCECOES = {
     2025: {"layoff": "2.p", "modelo_trabalho_atual": "2.q",
@@ -46,6 +52,8 @@ MULTIPLAS = {
     "linguagem": "4.d", "banco_dados": "4.g", "cloud": "4.h", "ferramenta_bi": "4.j",
     "uso_ia_empresa": "4.l", "uso_ia_profissional": "4.m",
     "uso_ia_empresa_gestor": "3.f", "barreira_ia_gestor": "3.g",
+    "carreira_prejudicada": "1.e", "aspecto_prejudicado": "1.f",
+    "motivo_insatisfacao": "2.l", "criterio_emprego": "2.o", "desafio_gestor": "3.d",
 }
 MULTIPLAS_EXCECOES = {
     2025: {"linguagem": "4.c", "banco_dados": "4.d", "cloud": "4.e", "ferramenta_bi": "4.g",
@@ -56,6 +64,50 @@ ITENS_PADRAO = {
     "Não utilizo nenhuma linguagem": "Não utilizo nenhuma das linguagens listadas",
     "AI Generativa e LLMs para melhorar produtos externos":
         "AI Generativa e LLMs para melhorar produtos externos para os clientes finais",
+    # 2023 usa outra redacao; padronizada com os textos de 2024 e 2025
+    "Experiencia prejudicada devido a minha Cor Raça Etnia": "Sim, devido a minha Cor/Raça/Etnia",
+    "Experiencia prejudicada devido a minha identidade de gênero": "Sim, devido a minha identidade de gênero",
+    "Experiencia prejudicada devido ao fato de ser PCD": "Sim, devido ao fato de ser PCD",
+    "Atenção dada diante das minhas opiniões e ideias": "Atenção dada pelas pessoas diante das minhas opiniões e ideias",
+    "Relação com outros membros da empresa, em momentos de trabalho":
+        "Relação com outras pessoas da empresa, em momentos de trabalho",
+    "Relação com outros membros da empresa, em momentos de integração e outros momentos fora do trabalho":
+        "Relação com outras pessoas da empresa, em momentos de integração e outros momentos fora do trabalho",
+    "Oportunidade de aprendizado e trabalhar com referências na área":
+        "Oportunidade de aprendizado e trabalhar com referências",
+    "Plano de carreira e oportunidades de crescimento profissional":
+        "Plano de carreira e oportunidades de crescimento",
+    # Motivos de insatisfacao: 2023 tinha 7 opcoes, com outra redacao
+    "Falta de oportunidade de crescimento no emprego atual": "Oportunidades de crescimento",
+    "Salário atual não corresponde ao mercado": "Remuneração/Salário",
+    "Não tenho uma boa relação com meu líder/gestor": "Relação com os gestores e líderes",
+    "Gostaria de trabalhar em em outra área de atuação": "Gostaria de trabalhar em outra área",
+    "Gostaria de receber mais benefícios": "Benefícios",
+    "O clima de trabalho/ambiente não é bom": "Ambiente e clima de trabalho",
+    "Falta de maturidade analítica na empresa": "Maturidade da empresa em termos de tecnologia e dados",
+    # Desafios dos gestores: em 2023 as opcoes tem letra no inicio e frase completa
+    "a Contratar novos talentos.": "Contratar talentos",
+    "b Reter talentos.": "Reter talentos",
+    "c Convencer a empresa a aumentar os investimentos na área de dados.":
+        "Convencer a empresa a aumentar investimentos",
+    "d Gestão de equipes no ambiente remoto.": "Gestão de equipes no ambiente remoto",
+    "e Gestão de projetos envolvendo áreas multidisciplinares da empresa.":
+        "Gestão de projetos envolvendo áreas multidisciplinares",
+    "f Organizar as informações e garantir a qualidade e confiabilidade.":
+        "Organizar as informações com qualidade e confiabilidade",
+    "g Conseguir processar e armazenar um alto volume de dados.":
+        "Processar e armazenar um alto volume de dados",
+    "h Conseguir gerar valor para as áreas de negócios através de estudos e experimentos.":
+        "Gerar valor para as áreas de negócios",
+    "i Desenvolver e manter modelos Machine Learning em produção.":
+        "Desenvolver e manter modelos Machine Learning em produção",
+    "j Gerenciar a expectativa das áreas de negócio em relação as entregas das equipes de dados.":
+        "Gerenciar a expectativa das áreas",
+    "k Garantir a manutenção dos projetos e modelos em produção, em meio ao crescimento da empresa.":
+        "Garantir a manutenção dos projetos e modelos em produção",
+    "Conseguir levar inovação para a empresa através dos dados.": "Conseguir levar inovação para a empresa",
+    "Garantir retorno do investimento (ROI) em projetos de dados.": "Garantir (ROI) em projetos de dados",
+    "Dividir o tempo entre entregas técnicas e gestão.": "Dividir o tempo entre entregas técnicas e gestão",
 }
 
 # Nas perguntas de tecnologia as colunas 0/1 da fonte tem erros:
@@ -113,6 +165,10 @@ CORRECOES = {
         "Engenheiro de Dados/Arquiteto de Dados/Data Engineer/Data Architect": "Engenheiro/Arquiteto de Dados",
         "Engenheiro de Dados/Data Engineer/Data Architect": "Engenheiro/Arquiteto de Dados",
         "Arquiteto de Dados/Data Architect": "Engenheiro/Arquiteto de Dados",
+    },
+    "oportunidade_buscada": {
+        "Engenheiro de Dados/Arquiteto de Dados/Data Engineer/Data Architect": "Engenheiro/Arquiteto de Dados",
+        "Engenheiro de Machine Learning/ML Engineer": "Engenheiro de Machine Learning/ML Engineer/AI Engineer",
     },
     "area_formacao": {
         "Ciências Sociais": "Marketing / Publicidade / Comunicação / Jornalismo / Ciências Sociais",
@@ -178,7 +234,7 @@ def montar_profissionais(df, indice, ano):
         df = df.withColumn("resultado_ia_empresa", F.lit(None).cast("string"))
 
     df = df.withColumn("idade", F.col("idade").cast("int"))
-    for c in ["vive_no_brasil", "gestor", "satisfeito"]:
+    for c in ["vive_no_brasil", "gestor", "satisfeito", "possui_data_lake", "possui_data_warehouse"]:
         df = df.withColumn(c, booleano(F.col(c)))
 
     # Nomes curtos para os modelos de trabalho

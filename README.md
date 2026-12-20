@@ -2,7 +2,7 @@
 
 **Autoria:** Pâmela Cristina da Silva (RM 376103)
 
-Pipeline de dados na AWS que analisa o mercado brasileiro de dados com base nas 3 últimas edições da pesquisa State of Data Brasil (Data Hackers e Bain). O objetivo é orientar uma instituição financeira em contratação, capacitação e investimento em Dados, Analytics e IA.
+Pipeline de dados na AWS que analisa o mercado brasileiro de dados com base nas 3 últimas edições da pesquisa State of Data Brasil (Data Hackers e Bain). O foco é o mercado como um todo e sua evolução de 2023 a 2025, para orientar uma instituição financeira em contratação, capacitação e investimento em Dados, Analytics e IA.
 
 ## Arquitetura
 
@@ -12,7 +12,7 @@ Pipeline de dados na AWS que analisa o mercado brasileiro de dados com base nas 
 |---|---|---|
 | **Bronze** | Arquivos originais, sem alteração | CSV, separado por ano |
 | **Silver** | 2 tabelas limpas e padronizadas entre os anos | Parquet, particionado por ano |
-| **Gold** | 7 tabelas com indicadores de negócio | Parquet |
+| **Gold** | 14 tabelas com indicadores de negócio | Parquet |
 
 Serviços usados: Amazon S3, AWS Glue (Jobs, Interactive Sessions e Data Catalog) e IAM.
 
@@ -61,13 +61,16 @@ powershell -ExecutionPolicy Bypass -File scripts\executar_glue_job.ps1 03_silver
 
 ## Principais resultados (2025)
 
-- **IA:** 98% dos profissionais técnicos usam IA generativa no trabalho, mas só 28% dos gestores veem projetos em produção gerando resultados.
-- **Remuneração:** engenharia de ML e IA tem o maior salário médio estimado entre os cargos técnicos, de R$ 18,0 mil.
-- **Gênero:** mulheres são 22% dos respondentes e ganham menos que os homens em 4 dos 5 níveis de senioridade.
-- **Tecnologia:** o uso de Databricks subiu de 21% em 2023 para 33%.
-- **Setor financeiro:** tem mais profissionais satisfeitos que o mercado (76% contra 69%), mas menos trabalho remoto (32% contra 40%).
+- **IA:** 98% dos profissionais usam IA generativa no trabalho, mas só 28% dos gestores veem projetos em produção gerando resultados. Dados não prontos e falta de expertise são as maiores barreiras.
+- **Perfis valorizados:** engenharia de ML e IA tem o maior salário médio estimado entre os cargos técnicos (R$ 18,0 mil, 51% acima de 2023). A experiência pesa mais que a formação: mais de 10 anos pagam 51% acima de profissionais com a mesma formação.
+- **Mercado mais maduro:** juniores caíram de 22% para 16% desde 2023, e quem tem 35 anos ou mais passou de 30% para 38%.
+- **Diversidade:** mulheres são 22% e ganham 6,5% menos que profissionais equivalentes; 62% sentem a carreira prejudicada pelo gênero. Pessoas com deficiência são 3,8% e têm mais que o dobro de desemprego (11% contra 5%).
+- **Idade:** o salário cresce até os 50 a 54 anos, mas o desemprego chega a 20% entre quem tem 55 anos ou mais (amostra pequena).
+- **Atração e retenção:** salário (83%) e trabalho remoto (57%) pesam mais na escolha do emprego; 72% buscariam outra vaga se a empresa exigisse presencial.
+- **Gestores:** contratar deixou de ser um grande desafio (16% para 9%); crescem coordenar projetos com várias áreas e mantê-los em produção.
+- **Setores:** Finanças paga 13% acima de profissionais equivalentes, mas só 32% trabalham 100% remoto, contra 61% em Tecnologia e 65% em Consultoria.
 
-As recomendações estão na seção 8 do notebook [04_analises_gold](notebooks/04_analises_gold.ipynb), e os gráficos, na pasta [graficos](graficos).
+As oportunidades e os desafios estão na seção 13 do notebook [04_analises_gold](notebooks/04_analises_gold.ipynb), e as recomendações, na seção 15. Os gráficos estão na pasta [graficos](graficos).
 
 ## Limites da análise
 
@@ -76,3 +79,4 @@ As recomendações estão na seção 8 do notebook [04_analises_gold](notebooks/
 - A Gold considera apenas respondentes que vivem no Brasil.
 - Grupos com menos de 30 respondentes são marcados como amostra pequena.
 - As relações encontradas são associações, não causa e efeito.
+- Pessoas com deficiência (109 a 148 por ano) e faixas de 50 anos ou mais (menos de 100 pessoas) têm amostras pequenas: os números são alertas, não conclusões.
