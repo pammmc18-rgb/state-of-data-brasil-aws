@@ -1,5 +1,7 @@
 # Tech Challenge Fase 3: State of Data Brasil na AWS
 
+**Autoria:** Pâmela Cristina da Silva (RM 376103)
+
 Pipeline de dados na AWS que analisa o mercado brasileiro de dados com base nas 3 últimas edições da pesquisa State of Data Brasil (Data Hackers e Bain). O objetivo é orientar uma instituição financeira em contratação, capacitação e investimento em Dados, Analytics e IA.
 
 ## Arquitetura
